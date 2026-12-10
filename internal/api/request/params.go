@@ -5,8 +5,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
-	"justcallmesu.com/golang-base/internal/common/apperror"
-	"justcallmesu.com/golang-base/internal/common/types"
+	"justcallmesu.com/arta/internal/common/apperror"
+	"justcallmesu.com/arta/internal/common/types"
 )
 
 func ParamUUID(c *gin.Context, name string) (types.UUID, error) {

@@ -6,8 +6,8 @@ import (
 	"github.com/charmbracelet/log"
 	"github.com/google/uuid"
 	"gorm.io/gorm"
-	"justcallmesu.com/golang-base/internal/app/models"
-	"justcallmesu.com/golang-base/internal/config"
+	"justcallmesu.com/arta/internal/app/models"
+	"justcallmesu.com/arta/internal/config"
 )
 
 type UserSeederModel struct {

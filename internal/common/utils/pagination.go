@@ -2,7 +2,7 @@ package utils
 
 import (
 	"gorm.io/gorm"
-	"justcallmesu.com/golang-base/internal/common/types"
+	"justcallmesu.com/arta/internal/common/types"
 )
 
 func Paginate[T any](database *gorm.DB, page int, pageSize int) (*types.PaginatedResponse[T], error) {

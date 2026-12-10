@@ -1,7 +1,7 @@
 package navigationmenuservice
 
 import (
-	"justcallmesu.com/golang-base/internal/app/models"
+	"justcallmesu.com/arta/internal/app/models"
 )
 
 type Service struct {

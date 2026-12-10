@@ -6,9 +6,9 @@ import (
 	"log/slog"
 	"os"
 
-	"justcallmesu.com/golang-base/internal/common/logger"
-	"justcallmesu.com/golang-base/internal/config"
-	"justcallmesu.com/golang-base/internal/database"
+	"justcallmesu.com/arta/internal/common/logger"
+	"justcallmesu.com/arta/internal/config"
+	"justcallmesu.com/arta/internal/database"
 )
 
 const usage = `usage: migrations <command> [args]

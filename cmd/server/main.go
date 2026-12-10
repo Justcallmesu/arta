@@ -18,12 +18,12 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/gin-gonic/gin/binding"
 	"github.com/go-playground/validator/v10"
-	"justcallmesu.com/golang-base/internal/api/middleware"
-	"justcallmesu.com/golang-base/internal/api/routes"
-	"justcallmesu.com/golang-base/internal/app"
-	"justcallmesu.com/golang-base/internal/common/logger"
-	"justcallmesu.com/golang-base/internal/config"
-	"justcallmesu.com/golang-base/internal/database"
+	"justcallmesu.com/arta/internal/api/middleware"
+	"justcallmesu.com/arta/internal/api/routes"
+	"justcallmesu.com/arta/internal/app"
+	"justcallmesu.com/arta/internal/common/logger"
+	"justcallmesu.com/arta/internal/config"
+	"justcallmesu.com/arta/internal/database"
 )
 
 var Version = "dev" // This will be set during build time using ldflags

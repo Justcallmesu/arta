@@ -6,7 +6,7 @@ import (
 	"testing"
 
 	"golang.org/x/crypto/bcrypt"
-	"justcallmesu.com/golang-base/internal/common/apperror"
+	"justcallmesu.com/arta/internal/common/apperror"
 )
 
 func TestComparePassword(t *testing.T) {

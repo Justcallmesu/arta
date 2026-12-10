@@ -11,7 +11,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
-	"justcallmesu.com/golang-base/internal/common/utils"
+	"justcallmesu.com/arta/internal/common/utils"
 )
 
 var sensitiveKeys = regexp.MustCompile(`(?i)password|token|secret|authorization|cookie`)

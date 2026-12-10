@@ -1,6 +1,6 @@
 package models
 
-import "justcallmesu.com/golang-base/internal/common/types"
+import "justcallmesu.com/arta/internal/common/types"
 
 type Permission struct {
 	types.BaseModel

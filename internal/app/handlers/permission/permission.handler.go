@@ -4,8 +4,8 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
-	"justcallmesu.com/golang-base/internal/api/response"
-	permissionservice "justcallmesu.com/golang-base/internal/app/services/permission"
+	"justcallmesu.com/arta/internal/api/response"
+	permissionservice "justcallmesu.com/arta/internal/app/services/permission"
 )
 
 type Handler struct {

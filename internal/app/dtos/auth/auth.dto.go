@@ -1,6 +1,6 @@
 package authdtos
 
-import "justcallmesu.com/golang-base/internal/app/models"
+import "justcallmesu.com/arta/internal/app/models"
 
 type LoginUser struct {
 	Username string `json:"username" binding:"required"`

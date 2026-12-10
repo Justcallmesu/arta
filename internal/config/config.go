@@ -9,7 +9,7 @@ import (
 	"time"
 
 	"github.com/joho/godotenv"
-	"justcallmesu.com/golang-base/internal/common/utils"
+	"justcallmesu.com/arta/internal/common/utils"
 )
 
 type Config struct {

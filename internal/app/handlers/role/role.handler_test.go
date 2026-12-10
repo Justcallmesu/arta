@@ -10,12 +10,12 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
-	"justcallmesu.com/golang-base/internal/api/middleware"
-	roledtos "justcallmesu.com/golang-base/internal/app/dtos/role"
-	"justcallmesu.com/golang-base/internal/app/models"
-	"justcallmesu.com/golang-base/internal/common/apperror"
-	"justcallmesu.com/golang-base/internal/common/types"
-	"justcallmesu.com/golang-base/internal/common/utils"
+	"justcallmesu.com/arta/internal/api/middleware"
+	roledtos "justcallmesu.com/arta/internal/app/dtos/role"
+	"justcallmesu.com/arta/internal/app/models"
+	"justcallmesu.com/arta/internal/common/apperror"
+	"justcallmesu.com/arta/internal/common/types"
+	"justcallmesu.com/arta/internal/common/utils"
 )
 
 type fakeRoleService struct {

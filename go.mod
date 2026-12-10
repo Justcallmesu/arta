@@ -1,4 +1,4 @@
-module justcallmesu.com/golang-base
+module justcallmesu.com/arta
 
 go 1.26.2
 

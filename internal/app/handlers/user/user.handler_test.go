@@ -9,12 +9,12 @@ import (
 	"testing"
 
 	"github.com/gin-gonic/gin"
-	"justcallmesu.com/golang-base/internal/api/middleware"
-	userdtos "justcallmesu.com/golang-base/internal/app/dtos/user"
-	"justcallmesu.com/golang-base/internal/app/models"
-	"justcallmesu.com/golang-base/internal/common/apperror"
-	"justcallmesu.com/golang-base/internal/common/types"
-	"justcallmesu.com/golang-base/internal/common/utils"
+	"justcallmesu.com/arta/internal/api/middleware"
+	userdtos "justcallmesu.com/arta/internal/app/dtos/user"
+	"justcallmesu.com/arta/internal/app/models"
+	"justcallmesu.com/arta/internal/common/apperror"
+	"justcallmesu.com/arta/internal/common/types"
+	"justcallmesu.com/arta/internal/common/utils"
 )
 
 type fakeUserService struct {

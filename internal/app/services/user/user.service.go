@@ -3,12 +3,12 @@ package userservice
 import (
 	"context"
 
-	userdtos "justcallmesu.com/golang-base/internal/app/dtos/user"
-	"justcallmesu.com/golang-base/internal/app/models"
-	rolerepository "justcallmesu.com/golang-base/internal/app/repositories/role"
-	userrepository "justcallmesu.com/golang-base/internal/app/repositories/user"
-	"justcallmesu.com/golang-base/internal/common/apperror"
-	"justcallmesu.com/golang-base/internal/common/types"
+	userdtos "justcallmesu.com/arta/internal/app/dtos/user"
+	"justcallmesu.com/arta/internal/app/models"
+	rolerepository "justcallmesu.com/arta/internal/app/repositories/role"
+	userrepository "justcallmesu.com/arta/internal/app/repositories/user"
+	"justcallmesu.com/arta/internal/common/apperror"
+	"justcallmesu.com/arta/internal/common/types"
 )
 
 type Service struct {

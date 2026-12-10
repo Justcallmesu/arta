@@ -5,14 +5,14 @@ import (
 	"errors"
 
 	"golang.org/x/crypto/bcrypt"
-	dtos "justcallmesu.com/golang-base/internal/app/dtos/auth"
-	cookiedtos "justcallmesu.com/golang-base/internal/app/dtos/cookie"
-	"justcallmesu.com/golang-base/internal/app/models"
-	userrepository "justcallmesu.com/golang-base/internal/app/repositories/user"
-	navigationmenuservice "justcallmesu.com/golang-base/internal/app/services/navigation_menu"
-	tokenservice "justcallmesu.com/golang-base/internal/app/services/token"
-	"justcallmesu.com/golang-base/internal/common/apperror"
-	"justcallmesu.com/golang-base/internal/common/types"
+	dtos "justcallmesu.com/arta/internal/app/dtos/auth"
+	cookiedtos "justcallmesu.com/arta/internal/app/dtos/cookie"
+	"justcallmesu.com/arta/internal/app/models"
+	userrepository "justcallmesu.com/arta/internal/app/repositories/user"
+	navigationmenuservice "justcallmesu.com/arta/internal/app/services/navigation_menu"
+	tokenservice "justcallmesu.com/arta/internal/app/services/token"
+	"justcallmesu.com/arta/internal/common/apperror"
+	"justcallmesu.com/arta/internal/common/types"
 )
 
 type Service struct {

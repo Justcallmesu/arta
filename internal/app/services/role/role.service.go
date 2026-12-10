@@ -4,13 +4,13 @@ import (
 	"context"
 	"slices"
 
-	roledtos "justcallmesu.com/golang-base/internal/app/dtos/role"
-	"justcallmesu.com/golang-base/internal/app/models"
-	permissionrepository "justcallmesu.com/golang-base/internal/app/repositories/permission"
-	rolerepository "justcallmesu.com/golang-base/internal/app/repositories/role"
-	userrepository "justcallmesu.com/golang-base/internal/app/repositories/user"
-	"justcallmesu.com/golang-base/internal/common/apperror"
-	"justcallmesu.com/golang-base/internal/common/types"
+	roledtos "justcallmesu.com/arta/internal/app/dtos/role"
+	"justcallmesu.com/arta/internal/app/models"
+	permissionrepository "justcallmesu.com/arta/internal/app/repositories/permission"
+	rolerepository "justcallmesu.com/arta/internal/app/repositories/role"
+	userrepository "justcallmesu.com/arta/internal/app/repositories/user"
+	"justcallmesu.com/arta/internal/common/apperror"
+	"justcallmesu.com/arta/internal/common/types"
 )
 
 type Service struct {

@@ -6,7 +6,7 @@ import (
 	"github.com/charmbracelet/log"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
-	"justcallmesu.com/golang-base/internal/app/models"
+	"justcallmesu.com/arta/internal/app/models"
 )
 
 var Permissions = []models.Permission{

@@ -5,7 +5,7 @@ import (
 
 	"github.com/charmbracelet/log"
 	"gorm.io/gorm"
-	"justcallmesu.com/golang-base/internal/app/models"
+	"justcallmesu.com/arta/internal/app/models"
 )
 
 var Roles = []*models.Role{

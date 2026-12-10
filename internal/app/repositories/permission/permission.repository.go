@@ -5,8 +5,8 @@ import (
 	"errors"
 
 	"gorm.io/gorm"
-	"justcallmesu.com/golang-base/internal/app/models"
-	"justcallmesu.com/golang-base/internal/common/apperror"
+	"justcallmesu.com/arta/internal/app/models"
+	"justcallmesu.com/arta/internal/common/apperror"
 )
 
 type Repository struct {

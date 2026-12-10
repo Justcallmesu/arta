@@ -1,5 +1,5 @@
 x-app: &app
-  image: golang-base:latest
+  image: arta:latest
   build:
     context: .
     dockerfile: Dockerfile

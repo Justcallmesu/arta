@@ -6,7 +6,7 @@ import (
 	"slices"
 	"strings"
 
-	"justcallmesu.com/golang-base/internal/common/apperror"
+	"justcallmesu.com/arta/internal/common/apperror"
 )
 
 func ResolveSort(allowed map[string]string, key string, dir string) (string, string, error) {

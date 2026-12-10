@@ -4,9 +4,9 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
-	"justcallmesu.com/golang-base/internal/api/middleware"
-	"justcallmesu.com/golang-base/internal/app"
-	authhandler "justcallmesu.com/golang-base/internal/app/handlers/auth"
+	"justcallmesu.com/arta/internal/api/middleware"
+	"justcallmesu.com/arta/internal/app"
+	authhandler "justcallmesu.com/arta/internal/app/handlers/auth"
 )
 
 func AuthRoutes(router *gin.RouterGroup, services *app.Services, middlewares *app.Middlewares) {

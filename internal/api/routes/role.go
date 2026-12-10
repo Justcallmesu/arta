@@ -2,9 +2,9 @@ package routes
 
 import (
 	"github.com/gin-gonic/gin"
-	"justcallmesu.com/golang-base/internal/app"
-	rolehandler "justcallmesu.com/golang-base/internal/app/handlers/role"
-	"justcallmesu.com/golang-base/internal/app/models"
+	"justcallmesu.com/arta/internal/app"
+	rolehandler "justcallmesu.com/arta/internal/app/handlers/role"
+	"justcallmesu.com/arta/internal/app/models"
 )
 
 func RoleRoutes(router *gin.RouterGroup, services *app.Services, middlewares *app.Middlewares) {

@@ -2,18 +2,18 @@ package app
 
 import (
 	"gorm.io/gorm"
-	cookiesservice "justcallmesu.com/golang-base/internal/api/cookies"
-	"justcallmesu.com/golang-base/internal/api/middleware"
-	permissionrepository "justcallmesu.com/golang-base/internal/app/repositories/permission"
-	rolerepository "justcallmesu.com/golang-base/internal/app/repositories/role"
-	userrepository "justcallmesu.com/golang-base/internal/app/repositories/user"
-	authservice "justcallmesu.com/golang-base/internal/app/services/auth"
-	navigationmenuservice "justcallmesu.com/golang-base/internal/app/services/navigation_menu"
-	permissionservice "justcallmesu.com/golang-base/internal/app/services/permission"
-	roleservice "justcallmesu.com/golang-base/internal/app/services/role"
-	tokens "justcallmesu.com/golang-base/internal/app/services/token"
-	userservice "justcallmesu.com/golang-base/internal/app/services/user"
-	"justcallmesu.com/golang-base/internal/config"
+	cookiesservice "justcallmesu.com/arta/internal/api/cookies"
+	"justcallmesu.com/arta/internal/api/middleware"
+	permissionrepository "justcallmesu.com/arta/internal/app/repositories/permission"
+	rolerepository "justcallmesu.com/arta/internal/app/repositories/role"
+	userrepository "justcallmesu.com/arta/internal/app/repositories/user"
+	authservice "justcallmesu.com/arta/internal/app/services/auth"
+	navigationmenuservice "justcallmesu.com/arta/internal/app/services/navigation_menu"
+	permissionservice "justcallmesu.com/arta/internal/app/services/permission"
+	roleservice "justcallmesu.com/arta/internal/app/services/role"
+	tokens "justcallmesu.com/arta/internal/app/services/token"
+	userservice "justcallmesu.com/arta/internal/app/services/user"
+	"justcallmesu.com/arta/internal/config"
 )
 
 type Services struct {

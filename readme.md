@@ -1,6 +1,6 @@
-# golang-base
+# arta
 
-A starter REST API in Go with authentication, role-based permissions, migrations and Docker already wired up, so a new project can start from working building blocks instead of an empty `main.go`.
+A wallet service project in Go with authentication, role-based permissions, migrations and Docker.
 
 ## Features
 
@@ -20,8 +20,8 @@ Requirements: Docker with Compose.
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/Justcallmesu/golang-base.git
-   cd golang-base
+   git clone https://github.com/Justcallmesu/arta.git
+   cd arta
    ```
 
 2. Create your `.env` and fill in the empty values:
@@ -30,12 +30,12 @@ Requirements: Docker with Compose.
    cp .env.example .env
    ```
 
-   | Variable | What to put |
-   |---|---|
-   | `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET` | Two different long random strings, e.g. the output of `openssl rand -hex 32` |
-   | `COOKIE_ACCESS_TOKEN`, `COOKIE_REFRESH_TOKEN` | Cookie names, e.g. `access_token` and `refresh_token` |
-   | `SEED_ADMIN_PASSWORD` | The password of the first admin user. Required unless `APP_ENV=development` |
-   | `DB_USER`, `DB_PASSWORD` | Only needed when running **without** Docker. Compose sets them for you |
+   | Variable                                      | What to put                                                                  |
+   | --------------------------------------------- | ---------------------------------------------------------------------------- |
+   | `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`     | Two different long random strings, e.g. the output of `openssl rand -hex 32` |
+   | `COOKIE_ACCESS_TOKEN`, `COOKIE_REFRESH_TOKEN` | Cookie names, e.g. `access_token` and `refresh_token`                        |
+   | `SEED_ADMIN_PASSWORD`                         | The password of the first admin user. Required unless `APP_ENV=development`  |
+   | `DB_USER`, `DB_PASSWORD`                      | Only needed when running **without** Docker. Compose sets them for you       |
 
 3. Start everything:
 
@@ -79,12 +79,12 @@ Requirements: Go (see the `go` line in `go.mod`), a running PostgreSQL or MySQL,
    make run   # build to ./bin/server and run it
    ```
 
-| Command | What it does |
-|---|---|
-| `make test` | Run all tests |
+| Command      | What it does                               |
+| ------------ | ------------------------------------------ |
+| `make test`  | Run all tests                              |
 | `make cover` | Run the tests and open the coverage report |
-| `make lint` | Run golangci-lint |
-| `make build` | Build `./bin/server` |
+| `make lint`  | Run golangci-lint                          |
+| `make build` | Build `./bin/server`                       |
 
 ## Migrations
 
@@ -121,16 +121,16 @@ All configuration comes from environment variables, read once at startup into a 
 
 All API routes are under `/api/v1`. Protected routes need the login cookies and the listed permission.
 
-| Method & path | Permission |
-|---|---|
-| `GET /health` (outside `/api/v1`) | public |
-| `POST /auth/login` | public, rate limited to 10 per minute |
-| `GET /auth/me`, `PATCH /auth/change-password`, `POST /auth/logout` | logged in |
-| `GET /users`, `GET /users/:id` | `VIEW_USER` |
-| `POST /users` / `PATCH /users/:id` / `DELETE /users/:id` | `CREATE_USER` / `UPDATE_USER` / `DELETE_USER` |
-| `GET /roles`, `GET /roles/:id`, `GET /permissions` | `VIEW_ROLE` |
-| `POST /roles` / `PATCH /roles/:id` / `DELETE /roles/:id` | `CREATE_ROLE` / `UPDATE_ROLE` / `DELETE_ROLE` |
-| `PUT /roles/:id/permissions` | `UPDATE_ROLE` (replaces the role's whole permission set) |
+| Method & path                                                      | Permission                                               |
+| ------------------------------------------------------------------ | -------------------------------------------------------- |
+| `GET /health` (outside `/api/v1`)                                  | public                                                   |
+| `POST /auth/login`                                                 | public, rate limited to 10 per minute                    |
+| `GET /auth/me`, `PATCH /auth/change-password`, `POST /auth/logout` | logged in                                                |
+| `GET /users`, `GET /users/:id`                                     | `VIEW_USER`                                              |
+| `POST /users` / `PATCH /users/:id` / `DELETE /users/:id`           | `CREATE_USER` / `UPDATE_USER` / `DELETE_USER`            |
+| `GET /roles`, `GET /roles/:id`, `GET /permissions`                 | `VIEW_ROLE`                                              |
+| `POST /roles` / `PATCH /roles/:id` / `DELETE /roles/:id`           | `CREATE_ROLE` / `UPDATE_ROLE` / `DELETE_ROLE`            |
+| `PUT /roles/:id/permissions`                                       | `UPDATE_ROLE` (replaces the role's whole permission set) |
 
 List endpoints accept `page`, `pageSize`, `search`, `sortBy`, `sortDir`, plus `includeIds[]` (pins those rows at the top of page 1) and `excludeIds[]`. `GET /users` also accepts `roleId`.
 

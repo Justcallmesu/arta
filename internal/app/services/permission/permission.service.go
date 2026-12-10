@@ -3,8 +3,8 @@ package permissionservice
 import (
 	"context"
 
-	"justcallmesu.com/golang-base/internal/app/models"
-	permissionrepository "justcallmesu.com/golang-base/internal/app/repositories/permission"
+	"justcallmesu.com/arta/internal/app/models"
+	permissionrepository "justcallmesu.com/arta/internal/app/repositories/permission"
 )
 
 type Service struct {

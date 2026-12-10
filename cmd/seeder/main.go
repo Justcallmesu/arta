@@ -6,10 +6,10 @@ import (
 	"time"
 
 	"github.com/charmbracelet/log"
-	"justcallmesu.com/golang-base/internal/common/logger"
-	"justcallmesu.com/golang-base/internal/config"
-	"justcallmesu.com/golang-base/internal/database"
-	"justcallmesu.com/golang-base/internal/database/seeds"
+	"justcallmesu.com/arta/internal/common/logger"
+	"justcallmesu.com/arta/internal/config"
+	"justcallmesu.com/arta/internal/database"
+	"justcallmesu.com/arta/internal/database/seeds"
 )
 
 func main() {

@@ -4,13 +4,13 @@ import (
 	"log/slog"
 
 	"github.com/gin-gonic/gin"
-	cookiesservice "justcallmesu.com/golang-base/internal/api/cookies"
-	"justcallmesu.com/golang-base/internal/app/models"
-	authservice "justcallmesu.com/golang-base/internal/app/services/auth"
-	tokenservice "justcallmesu.com/golang-base/internal/app/services/token"
-	"justcallmesu.com/golang-base/internal/common/apperror"
-	"justcallmesu.com/golang-base/internal/common/types"
-	"justcallmesu.com/golang-base/internal/common/utils"
+	cookiesservice "justcallmesu.com/arta/internal/api/cookies"
+	"justcallmesu.com/arta/internal/app/models"
+	authservice "justcallmesu.com/arta/internal/app/services/auth"
+	tokenservice "justcallmesu.com/arta/internal/app/services/token"
+	"justcallmesu.com/arta/internal/common/apperror"
+	"justcallmesu.com/arta/internal/common/types"
+	"justcallmesu.com/arta/internal/common/utils"
 )
 
 type AuthMiddleware struct {

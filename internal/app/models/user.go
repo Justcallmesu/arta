@@ -4,8 +4,8 @@ import (
 	"time"
 
 	"golang.org/x/crypto/bcrypt"
-	"justcallmesu.com/golang-base/internal/common/apperror"
-	"justcallmesu.com/golang-base/internal/common/types"
+	"justcallmesu.com/arta/internal/common/apperror"
+	"justcallmesu.com/arta/internal/common/types"
 )
 
 const passwordHashCost = 10

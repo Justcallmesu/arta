@@ -4,7 +4,7 @@ import (
 	"reflect"
 
 	"github.com/go-playground/validator/v10"
-	"justcallmesu.com/golang-base/internal/api/response"
+	"justcallmesu.com/arta/internal/api/response"
 )
 
 func formatValidationError(errs validator.ValidationErrors) []response.APIValidationError {

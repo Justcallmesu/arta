@@ -2,9 +2,9 @@ package routes
 
 import (
 	"github.com/gin-gonic/gin"
-	"justcallmesu.com/golang-base/internal/app"
-	userhandler "justcallmesu.com/golang-base/internal/app/handlers/user"
-	"justcallmesu.com/golang-base/internal/app/models"
+	"justcallmesu.com/arta/internal/app"
+	userhandler "justcallmesu.com/arta/internal/app/handlers/user"
+	"justcallmesu.com/arta/internal/app/models"
 )
 
 func UserRoutes(router *gin.RouterGroup, services *app.Services, middlewares *app.Middlewares) {

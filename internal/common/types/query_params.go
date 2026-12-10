@@ -3,7 +3,7 @@ package types
 import (
 	"fmt"
 
-	"justcallmesu.com/golang-base/internal/common/apperror"
+	"justcallmesu.com/arta/internal/common/apperror"
 )
 
 type QueryParams struct {

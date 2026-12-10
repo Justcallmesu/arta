@@ -9,7 +9,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/ulule/limiter/v3"
 	"github.com/ulule/limiter/v3/drivers/store/memory"
-	"justcallmesu.com/golang-base/internal/common/apperror"
+	"justcallmesu.com/arta/internal/common/apperror"
 )
 
 // RateLimit allows `limit` requests per `period` for each client IP,

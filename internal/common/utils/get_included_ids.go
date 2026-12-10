@@ -2,7 +2,7 @@ package utils
 
 import (
 	"gorm.io/gorm"
-	"justcallmesu.com/golang-base/internal/common/types"
+	"justcallmesu.com/arta/internal/common/types"
 )
 
 func PrependPinnedItems[T any](queryParams *types.PaginationQueryParams, paginatedResponse *types.PaginatedResponse[T], queryBuilder *gorm.DB) error {

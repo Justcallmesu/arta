@@ -1,8 +1,8 @@
 package roledtos
 
 import (
-	"justcallmesu.com/golang-base/internal/app/models"
-	"justcallmesu.com/golang-base/internal/common/utils"
+	"justcallmesu.com/arta/internal/app/models"
+	"justcallmesu.com/arta/internal/common/utils"
 )
 
 type UpdateRoleDto struct {

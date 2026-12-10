@@ -4,8 +4,8 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
-	cookiedtos "justcallmesu.com/golang-base/internal/app/dtos/cookie"
-	"justcallmesu.com/golang-base/internal/config"
+	cookiedtos "justcallmesu.com/arta/internal/app/dtos/cookie"
+	"justcallmesu.com/arta/internal/config"
 )
 
 type Service struct {

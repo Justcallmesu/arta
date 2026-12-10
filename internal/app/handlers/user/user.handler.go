@@ -5,13 +5,13 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
-	"justcallmesu.com/golang-base/internal/api/request"
-	"justcallmesu.com/golang-base/internal/api/response"
-	userdtos "justcallmesu.com/golang-base/internal/app/dtos/user"
-	"justcallmesu.com/golang-base/internal/app/models"
-	userservice "justcallmesu.com/golang-base/internal/app/services/user"
-	"justcallmesu.com/golang-base/internal/common/types"
-	"justcallmesu.com/golang-base/internal/common/utils"
+	"justcallmesu.com/arta/internal/api/request"
+	"justcallmesu.com/arta/internal/api/response"
+	userdtos "justcallmesu.com/arta/internal/app/dtos/user"
+	"justcallmesu.com/arta/internal/app/models"
+	userservice "justcallmesu.com/arta/internal/app/services/user"
+	"justcallmesu.com/arta/internal/common/types"
+	"justcallmesu.com/arta/internal/common/utils"
 )
 
 type userService interface {

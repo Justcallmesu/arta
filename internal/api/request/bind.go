@@ -7,8 +7,8 @@ import (
 	"io"
 
 	"github.com/go-playground/validator/v10"
-	"justcallmesu.com/golang-base/internal/api/response"
-	"justcallmesu.com/golang-base/internal/common/apperror"
+	"justcallmesu.com/arta/internal/api/response"
+	"justcallmesu.com/arta/internal/common/apperror"
 )
 
 func BindError(err error) error {

@@ -15,7 +15,7 @@ import (
 	"gorm.io/driver/mysql"
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
-	"justcallmesu.com/golang-base/internal/config"
+	"justcallmesu.com/arta/internal/config"
 )
 
 const (

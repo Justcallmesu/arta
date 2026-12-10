@@ -5,8 +5,8 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
-	"justcallmesu.com/golang-base/internal/api/response"
-	"justcallmesu.com/golang-base/internal/common/apperror"
+	"justcallmesu.com/arta/internal/api/response"
+	"justcallmesu.com/arta/internal/common/apperror"
 )
 
 func ErrorHandler() gin.HandlerFunc {

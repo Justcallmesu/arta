@@ -1,7 +1,7 @@
 package userdtos
 
 import (
-	"justcallmesu.com/golang-base/internal/common/types"
+	"justcallmesu.com/arta/internal/common/types"
 )
 
 type UserQueryDto struct {

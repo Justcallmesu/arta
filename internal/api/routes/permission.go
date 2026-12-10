@@ -2,9 +2,9 @@ package routes
 
 import (
 	"github.com/gin-gonic/gin"
-	"justcallmesu.com/golang-base/internal/app"
-	permissionhandler "justcallmesu.com/golang-base/internal/app/handlers/permission"
-	"justcallmesu.com/golang-base/internal/app/models"
+	"justcallmesu.com/arta/internal/app"
+	permissionhandler "justcallmesu.com/arta/internal/app/handlers/permission"
+	"justcallmesu.com/arta/internal/app/models"
 )
 
 func PermissionRoutes(router *gin.RouterGroup, services *app.Services, middlewares *app.Middlewares) {

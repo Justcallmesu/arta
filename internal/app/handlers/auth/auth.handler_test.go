@@ -8,13 +8,13 @@ import (
 	"testing"
 
 	"github.com/gin-gonic/gin"
-	"justcallmesu.com/golang-base/internal/api/middleware"
-	authdtos "justcallmesu.com/golang-base/internal/app/dtos/auth"
-	cookiedtos "justcallmesu.com/golang-base/internal/app/dtos/cookie"
-	"justcallmesu.com/golang-base/internal/app/models"
-	"justcallmesu.com/golang-base/internal/common/apperror"
-	"justcallmesu.com/golang-base/internal/common/types"
-	"justcallmesu.com/golang-base/internal/common/utils"
+	"justcallmesu.com/arta/internal/api/middleware"
+	authdtos "justcallmesu.com/arta/internal/app/dtos/auth"
+	cookiedtos "justcallmesu.com/arta/internal/app/dtos/cookie"
+	"justcallmesu.com/arta/internal/app/models"
+	"justcallmesu.com/arta/internal/common/apperror"
+	"justcallmesu.com/arta/internal/common/types"
+	"justcallmesu.com/arta/internal/common/utils"
 )
 
 type fakeAuthService struct {

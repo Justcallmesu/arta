@@ -27,6 +27,7 @@ CREATE TABLE public.transactions (
     ) 
 );
 
+CREATE INDEX idx_transactions_transfer_id ON public.transactions(transfer_id);
 CREATE INDEX idx_transactions_destination ON public.transactions(destination_account_id, created_at);
 CREATE INDEX idx_transactions_source ON public.transactions(source_account_id, created_at);
 

@@ -79,4 +79,9 @@ func main() {
 		slog.Error("Error seeding users", "error", err)
 		os.Exit(1)
 	}
+
+	if err := seeds.AccountsSeeder(database, seedLogger); err != nil {
+		slog.Error("Error seeding accounts", "error", err)
+		os.Exit(1)
+	}
 }

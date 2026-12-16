@@ -215,7 +215,7 @@ func LoadDatabaseConfig(databaseType string) (*DatabaseConfig, error) {
 			DatabasePort:     utils.GetDefaultValue(os.Getenv("DB_PORT"), "3306"),
 			DatabaseUser:     utils.GetDefaultValue(os.Getenv("DB_USER"), "root"),
 			DatabasePassword: utils.GetDefaultValue(os.Getenv("DB_PASSWORD"), ""),
-			DatabaseName:     utils.GetDefaultValue(os.Getenv("DB_NAME"), "golang_base"),
+			DatabaseName:     utils.GetDefaultValue(os.Getenv("DB_NAME"), "arta"),
 			SyncOnStart:      syncOnStart,
 		}, nil
 	case "postgres":
@@ -225,7 +225,7 @@ func LoadDatabaseConfig(databaseType string) (*DatabaseConfig, error) {
 			DatabasePort:     utils.GetDefaultValue(os.Getenv("DB_PORT"), "5432"),
 			DatabaseUser:     utils.GetDefaultValue(os.Getenv("DB_USER"), "postgres"),
 			DatabasePassword: utils.GetDefaultValue(os.Getenv("DB_PASSWORD"), ""),
-			DatabaseName:     utils.GetDefaultValue(os.Getenv("DB_NAME"), "golang_base"),
+			DatabaseName:     utils.GetDefaultValue(os.Getenv("DB_NAME"), "arta"),
 			SyncOnStart:      syncOnStart,
 		}, nil
 	default:

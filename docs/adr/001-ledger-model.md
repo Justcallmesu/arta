@@ -29,17 +29,17 @@ transactions
   id                 uuid PK
   transfer_id        uuid               (shared by all rows of one operation)
   source_account_id  uuid FK -> accounts
-  target_account_id  uuid FK -> accounts
+  destination_account_id  uuid FK -> accounts
   amount             bigint
 ```
 
 Examples:
 
-| Operation           | Rows                                                                 |
-|---------------------|----------------------------------------------------------------------|
-| Top-up Rp50.000     | midtrans → alice (50000)                                             |
-| Transfer Rp30.000   | alice → bob (30000)                                                  |
-| Transfer with a fee | alice → bob (30000) + alice → admin fee (1000), same `transfer_id`   |
+| Operation           | Rows                                                               |
+| ------------------- | ------------------------------------------------------------------ |
+| Top-up Rp50.000     | midtrans → alice (50000)                                           |
+| Transfer Rp30.000   | alice → bob (30000)                                                |
+| Transfer with a fee | alice → bob (30000) + alice → admin fee (1000), same `transfer_id` |
 
 Rules:
 

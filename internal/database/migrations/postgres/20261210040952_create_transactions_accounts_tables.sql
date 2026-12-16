@@ -19,7 +19,7 @@ CREATE TABLE public.transactions (
     id uuid NOT NULL PRIMARY KEY,
     created_at timestamp with time zone NOT NULL DEFAULT now(),
     amount bigint NOT NULL CHECK (amount > 0),
-    transfer_id NOT NULL,
+    transfer_id uuid NOT NULL,
     source_account_id uuid NOT NULL REFERENCES public.accounts(id) ON DELETE RESTRICT,
     destination_account_id uuid NOT NULL REFERENCES public.accounts(id) ON DELETE RESTRICT,
     CONSTRAINT transaction_different_accounts CHECK(

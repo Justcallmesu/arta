@@ -109,6 +109,10 @@ func (repository *Repository) Delete(ctx context.Context, roleID types.UUID) err
 		return nil
 	})
 
+	if errors.Is(err, gorm.ErrForeignKeyViolated) {
+		return apperror.Conflict("Cannot delete role as it is used by users")
+	}
+
 	return repository.handleDatabaseError(err)
 }
 

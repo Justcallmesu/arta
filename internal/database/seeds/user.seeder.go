@@ -21,13 +21,13 @@ var Users = []*UserSeederModel{
 			Username: "admin",
 			Password: "youradminpasswordmaybe",
 			FullName: "Administrator",
+			UserType: models.UserTypeStaff,
 		},
 		TargetRole: "Admin",
 	},
 }
 
 func UserSeeder(database *gorm.DB, logger *log.Logger, configData *config.Config) error {
-
 	logger.Info("Running User Seeders...")
 
 	transactionError := database.Transaction(func(tx *gorm.DB) error {
@@ -58,24 +58,17 @@ func UserSeeder(database *gorm.DB, logger *log.Logger, configData *config.Config
 				logger.Warnf("User %s already exists, skipping seeding", userSeeder.Username)
 				continue
 			} else {
+				if userSeeder.TargetRole != "" {
+					var role models.Role
+					if err := tx.Where("name = ?", userSeeder.TargetRole).First(&role).Error; err != nil {
+						return fmt.Errorf("finding role %s for user %s: %w", userSeeder.TargetRole, userSeeder.Username, err)
+					}
+					user.RoleID = &role.ID
+				}
 				logger.Warnf("Creating user %s", userSeeder.Username)
 				if err := tx.Create(&user).Error; err != nil {
 					return fmt.Errorf("creating user %s: %w", userSeeder.Username, err)
 				}
-			}
-
-			if userSeeder.TargetRole == "" {
-				logger.Warnf("No target role specified for user %s, skipping role assignment", userSeeder.Username)
-				continue
-			}
-
-			var role models.Role
-			if err := tx.Where("name = ?", userSeeder.TargetRole).First(&role).Error; err != nil {
-				return fmt.Errorf("finding role %s for user %s: %w", userSeeder.TargetRole, userSeeder.Username, err)
-			}
-
-			if err := tx.Model(&user).Session(&gorm.Session{SkipHooks: true}).Association("Role").Replace(&role); err != nil {
-				return fmt.Errorf("assigning role %s to user %s: %w", userSeeder.TargetRole, userSeeder.Username, err)
 			}
 		}
 

@@ -20,5 +20,6 @@ func (dto *CreateUserDto) ToModel() *models.User {
 		Email:    dto.Email,
 		FullName: dto.FullName,
 		RoleID:   dto.RoleID,
+		UserType: models.UserTypeStaff,
 	}
 }

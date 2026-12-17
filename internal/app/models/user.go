@@ -8,6 +8,13 @@ import (
 	"justcallmesu.com/arta/internal/common/types"
 )
 
+type UserType string
+
+const (
+	UserTypeStaff    UserType = "staff"
+	UserTypeCustomer UserType = "customer"
+)
+
 const passwordHashCost = 10
 
 var dummyPasswordHash, _ = bcrypt.GenerateFromPassword([]byte("asdgasdjkasada"), passwordHashCost)
@@ -16,9 +23,10 @@ type User struct {
 	types.BaseSoftDeleteModel
 
 	// Identity & Contact
-	Username string `json:"username,omitempty" gorm:"unique;not null"`
-	Email    string `json:"email,omitempty" gorm:"unique;index"`
-	FullName string `json:"fullName,omitempty" gorm:"index"`
+	Username string   `json:"username,omitempty" gorm:"unique;not null"`
+	Email    string   `json:"email,omitempty" gorm:"unique;index"`
+	FullName string   `json:"fullName,omitempty" gorm:"index"`
+	UserType UserType `json:"userType,omitempty" gorm:"type:user_type;not null"`
 
 	// Security & Authentication
 	Password     string     `json:"-" gorm:"not null"`

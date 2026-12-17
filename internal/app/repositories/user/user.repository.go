@@ -13,6 +13,7 @@ import (
 	"justcallmesu.com/arta/internal/common/apperror"
 	"justcallmesu.com/arta/internal/common/types"
 	"justcallmesu.com/arta/internal/common/utils"
+	"justcallmesu.com/arta/internal/database"
 )
 
 type Repository struct {
@@ -36,7 +37,7 @@ func NewRepository(database *gorm.DB) *Repository {
 
 func (repository *Repository) FindAll(ctx context.Context, queryParams *user_dtos.UserQueryDto) (*types.PaginatedResponse[models.User], error) {
 
-	queryBuilder := repository.database.Model(&models.User{}).WithContext(ctx).Preload("Role", nil).Joins("LEFT JOIN roles on roles.id = users.role_id")
+	queryBuilder := database.Connection(ctx, repository.database).Model(&models.User{}).Preload("Role", nil).Joins("LEFT JOIN roles on roles.id = users.role_id")
 	combinedIDs := slices.Concat(queryParams.IncludeIDs, queryParams.ExcludeIDs)
 
 	if queryParams.Search != "" {
@@ -68,7 +69,7 @@ func (repository *Repository) FindAll(ctx context.Context, queryParams *user_dto
 		return nil, repository.handleDatabaseError(fetchError)
 	}
 
-	if fetchError = utils.PrependPinnedItems(&queryParams.PaginationQueryParams, paginatedResponse, repository.database.WithContext(ctx).Preload("Role")); fetchError != nil {
+	if fetchError = utils.PrependPinnedItems(&queryParams.PaginationQueryParams, paginatedResponse, database.Connection(ctx, repository.database).Preload("Role")); fetchError != nil {
 		return nil, repository.handleDatabaseError(fetchError)
 	}
 
@@ -77,7 +78,7 @@ func (repository *Repository) FindAll(ctx context.Context, queryParams *user_dto
 }
 
 func (repository *Repository) FindUserByUsername(ctx context.Context, username string) (*models.User, error) {
-	user, fetchError := gorm.G[models.User](repository.database).Where("Username = ?", username).Preload("Role", nil).Select("*").Preload("Role.Permissions", nil).First(ctx)
+	user, fetchError := gorm.G[models.User](database.Connection(ctx, repository.database)).Where("Username = ?", username).Preload("Role", nil).Select("*").Preload("Role.Permissions", nil).First(ctx)
 	if fetchError != nil {
 		return nil, repository.handleDatabaseError(fetchError)
 	}
@@ -86,7 +87,7 @@ func (repository *Repository) FindUserByUsername(ctx context.Context, username s
 }
 
 func (repository *Repository) FindUserByID(ctx context.Context, userID types.UUID) (*models.User, error) {
-	user, fetchError := gorm.G[models.User](repository.database).Preload("Role", nil).Preload("Role.Permissions", nil).Where("ID = ?", userID).First(ctx)
+	user, fetchError := gorm.G[models.User](database.Connection(ctx, repository.database)).Preload("Role", nil).Preload("Role.Permissions", nil).Where("ID = ?", userID).First(ctx)
 
 	if fetchError != nil {
 		return nil, repository.handleDatabaseError(fetchError)
@@ -96,7 +97,7 @@ func (repository *Repository) FindUserByID(ctx context.Context, userID types.UUI
 }
 
 func (repository *Repository) CreateUser(ctx context.Context, user *models.User) error {
-	err := repository.database.WithContext(ctx).Transaction(func(transaction *gorm.DB) error {
+	err := database.Connection(ctx, repository.database).Transaction(func(transaction *gorm.DB) error {
 		return transaction.Omit(clause.Associations).Save(&user).Error
 	})
 
@@ -104,7 +105,7 @@ func (repository *Repository) CreateUser(ctx context.Context, user *models.User)
 }
 
 func (repository *Repository) UpdateUser(ctx context.Context, user *models.User) error {
-	err := repository.database.WithContext(ctx).Transaction(func(transaction *gorm.DB) error {
+	err := database.Connection(ctx, repository.database).Transaction(func(transaction *gorm.DB) error {
 		return transaction.Omit(clause.Associations).Save(&user).Error
 	})
 
@@ -112,7 +113,7 @@ func (repository *Repository) UpdateUser(ctx context.Context, user *models.User)
 }
 
 func (repository *Repository) UpdateUserPassword(ctx context.Context, user *models.User) error {
-	err := repository.database.WithContext(ctx).Transaction(func(transaction *gorm.DB) error {
+	err := database.Connection(ctx, repository.database).Transaction(func(transaction *gorm.DB) error {
 		return transaction.Save(&user).Error
 	})
 
@@ -120,7 +121,7 @@ func (repository *Repository) UpdateUserPassword(ctx context.Context, user *mode
 }
 
 func (repository *Repository) DeleteUser(ctx context.Context, userID types.UUID) error {
-	err := repository.database.WithContext(ctx).Transaction(func(transaction *gorm.DB) error {
+	err := database.Connection(ctx, repository.database).Transaction(func(transaction *gorm.DB) error {
 		return transaction.Where("ID = ?", userID).Delete(&models.User{}).Error
 	})
 
@@ -128,7 +129,7 @@ func (repository *Repository) DeleteUser(ctx context.Context, userID types.UUID)
 }
 
 func (repository *Repository) IncrementTokenVersion(ctx context.Context, userID types.UUID) error {
-	return repository.handleDatabaseError(repository.database.WithContext(ctx).Model(&models.User{}).Where("id = ?", userID).UpdateColumn("token_version", gorm.Expr("token_version + ?", 1)).Error)
+	return repository.handleDatabaseError(database.Connection(ctx, repository.database).Model(&models.User{}).Where("id = ?", userID).UpdateColumn("token_version", gorm.Expr("token_version + ?", 1)).Error)
 
 }
 

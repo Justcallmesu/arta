@@ -14,6 +14,7 @@ import (
 	tokens "justcallmesu.com/arta/internal/app/services/token"
 	userservice "justcallmesu.com/arta/internal/app/services/user"
 	"justcallmesu.com/arta/internal/config"
+	"justcallmesu.com/arta/internal/database"
 )
 
 type Services struct {
@@ -32,21 +33,22 @@ type Repositories struct {
 	UserRepository       *userrepository.Repository
 	RoleRepository       *rolerepository.Repository
 	PermissionRepository *permissionrepository.Repository
+
+	TransactionManager *database.TransactionManager
 }
 
 type Middlewares struct {
 	AuthMiddleware *middleware.AuthMiddleware
 }
 
-func NewRepositories(database *gorm.DB) *Repositories {
-	userRepository := userrepository.NewRepository(database)
-	roleRepository := rolerepository.NewRepository(database)
-	permissionRepository := permissionrepository.NewRepository(database)
+func NewRepositories(databaseConnection *gorm.DB) *Repositories {
 
 	return &Repositories{
-		UserRepository:       userRepository,
-		RoleRepository:       roleRepository,
-		PermissionRepository: permissionRepository,
+		UserRepository:       userrepository.NewRepository(databaseConnection),
+		RoleRepository:       rolerepository.NewRepository(databaseConnection),
+		PermissionRepository: permissionrepository.NewRepository(databaseConnection),
+
+		TransactionManager: database.NewTransactionManager(databaseConnection),
 	}
 }
 

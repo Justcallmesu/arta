@@ -4,6 +4,7 @@ import (
 	"gorm.io/gorm"
 	cookiesservice "justcallmesu.com/arta/internal/api/cookies"
 	"justcallmesu.com/arta/internal/api/middleware"
+	accountrepository "justcallmesu.com/arta/internal/app/repositories/account"
 	permissionrepository "justcallmesu.com/arta/internal/app/repositories/permission"
 	rolerepository "justcallmesu.com/arta/internal/app/repositories/role"
 	userrepository "justcallmesu.com/arta/internal/app/repositories/user"
@@ -34,6 +35,8 @@ type Repositories struct {
 	RoleRepository       *rolerepository.Repository
 	PermissionRepository *permissionrepository.Repository
 
+	AccountRepository *accountrepository.Repository
+
 	TransactionManager *database.TransactionManager
 }
 
@@ -47,6 +50,7 @@ func NewRepositories(databaseConnection *gorm.DB) *Repositories {
 		UserRepository:       userrepository.NewRepository(databaseConnection),
 		RoleRepository:       rolerepository.NewRepository(databaseConnection),
 		PermissionRepository: permissionrepository.NewRepository(databaseConnection),
+		AccountRepository:    accountrepository.NewRepository(databaseConnection),
 
 		TransactionManager: database.NewTransactionManager(databaseConnection),
 	}

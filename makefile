@@ -9,7 +9,7 @@ run: build
 	./bin/server
 
 create:
-	@test -n "$(name)" || (echo "usage: make create name=add_something && exit 1)
+	@test -n "$(name)" || (echo "usage: make create name=add_something" && exit 1)
 	goose -dir $(MIGRATIONS_DIR)/postgres create $(name) sql
 
 prod:

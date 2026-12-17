@@ -5,7 +5,7 @@ A wallet service project in Go with authentication, role-based permissions, migr
 ## Features
 
 - **HTTP:** [Gin](https://gin-gonic.com/) with a consistent JSON response envelope, request IDs, request logging, security headers, CORS and per-route rate limiting
-- **Database:** [GORM](https://gorm.io/) on **PostgreSQL or MySQL** (pick one per deployment), connection pool settings and a `/health` endpoint that pings the database
+- **Database:** [GORM](https://gorm.io/) on **PostgreSQL** (pick one per deployment), connection pool settings and a `/health` endpoint that pings the database
 - **Auth:** JWT access + refresh tokens in `HttpOnly` cookies, refresh-token rotation, and token revocation on logout or password change
 - **RBAC:** users have a role, roles have permissions, and every protected route checks its permission (`RequirePermission`)
 - **Migrations:** [goose](https://github.com/pressly/goose) SQL migrations, embedded in the binary, with a separate folder per database
@@ -62,9 +62,9 @@ To stop: `docker compose down`. Add `-v` only if you also want to **delete the d
 
 ## Local development (without Docker)
 
-Requirements: Go (see the `go` line in `go.mod`), a running PostgreSQL or MySQL, and optionally [air](https://github.com/air-verse/air), [goose](https://github.com/pressly/goose) and [golangci-lint](https://golangci-lint.run/).
+Requirements: Go (see the `go` line in `go.mod`), a running PostgreSQL, and optionally [air](https://github.com/air-verse/air), [goose](https://github.com/pressly/goose) and [golangci-lint](https://golangci-lint.run/).
 
-1. In `.env`, point `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` and `DB_TYPE` (`postgres` or `mysql`) at your database.
+1. In `.env`, point `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` and `DB_TYPE` (`postgres`) at your database.
 2. Create the tables and the admin user:
 
    ```bash
@@ -88,7 +88,7 @@ Requirements: Go (see the `go` line in `go.mod`), a running PostgreSQL or MySQL,
 
 ## Migrations
 
-Migrations are plain SQL files in `internal/database/migrations/<postgres|mysql>/`. They are embedded in the binary, so the production image needs no extra files.
+Migrations are plain SQL files in `internal/database/migrations/postgres/`. They are embedded in the binary, so the production image needs no extra files.
 
 ```bash
 make migrate                                  # apply all pending migrations (same as cmd=up)

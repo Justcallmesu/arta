@@ -208,16 +208,6 @@ func LoadDatabaseConfig(databaseType string) (*DatabaseConfig, error) {
 
 	databaseType = strings.ToLower(databaseType)
 	switch databaseType {
-	case "mysql":
-		return &DatabaseConfig{
-			DatabaseType:     "mysql",
-			DatabaseHost:     utils.GetDefaultValue(os.Getenv("DB_HOST"), "localhost"),
-			DatabasePort:     utils.GetDefaultValue(os.Getenv("DB_PORT"), "3306"),
-			DatabaseUser:     utils.GetDefaultValue(os.Getenv("DB_USER"), "root"),
-			DatabasePassword: utils.GetDefaultValue(os.Getenv("DB_PASSWORD"), ""),
-			DatabaseName:     utils.GetDefaultValue(os.Getenv("DB_NAME"), "arta"),
-			SyncOnStart:      syncOnStart,
-		}, nil
 	case "postgres":
 		return &DatabaseConfig{
 			DatabaseType:     "postgres",

@@ -10,9 +10,7 @@ import (
 	"path"
 	"time"
 
-	mysqldriver "github.com/go-sql-driver/mysql"
 	"github.com/pressly/goose/v3"
-	"gorm.io/driver/mysql"
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
 	"justcallmesu.com/arta/internal/config"
@@ -44,23 +42,14 @@ var allowedMigrationCommands = map[string]bool{
 	"version":   true,
 }
 
-//go:embed migrations/postgres/*.sql migrations/mysql/*.sql
+//go:embed migrations/postgres/*.sql
 var embedMigrations embed.FS
 
 func InitConnection(databaseConfig *config.DatabaseConfig) (*gorm.DB, error) {
-	databaseType := DatabaseType(databaseConfig.DatabaseType)
-
 	var database *gorm.DB
 	var err error
 
-	switch databaseType {
-	case MySQL:
-		database, err = ConnectSQL(databaseConfig)
-	case Postgres:
-		database, err = ConnectPostgres(databaseConfig)
-	default:
-		return nil, fmt.Errorf("unsupported database type, supported types are: mysql, postgres")
-	}
+	database, err = ConnectPostgres(databaseConfig)
 
 	if err != nil {
 		return nil, err
@@ -93,24 +82,6 @@ func CloseConnection(database *gorm.DB) error {
 
 	slog.Info("Database connection closed successfully")
 	return nil
-}
-
-func ConnectSQL(databaseConfig *config.DatabaseConfig) (*gorm.DB, error) {
-	mysqlConfig := mysqldriver.NewConfig()
-	mysqlConfig.User = databaseConfig.DatabaseUser
-	mysqlConfig.Passwd = databaseConfig.DatabasePassword
-	mysqlConfig.Net = "tcp"
-	mysqlConfig.Addr = net.JoinHostPort(databaseConfig.DatabaseHost, databaseConfig.DatabasePort)
-	mysqlConfig.DBName = databaseConfig.DatabaseName
-	mysqlConfig.ParseTime = true
-
-	database, err := gorm.Open(mysql.Open(mysqlConfig.FormatDSN()), gormConfig)
-
-	if err != nil {
-		return nil, fmt.Errorf("SQL database connection failed: %w", err)
-	}
-
-	return database, nil
 }
 
 func ConnectPostgres(databaseConfig *config.DatabaseConfig) (*gorm.DB, error) {

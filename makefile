@@ -9,9 +9,8 @@ run: build
 	./bin/server
 
 create:
-	@test -n "$(name)" || (echo "usage: make create name=add_something db=postgres|mysql" && exit 1)
-	@test "$(db)" = postgres -o "$(db)" = mysql || (echo "db must be postgres or mysql, got '$(db)'" && exit 1)
-	goose -dir $(MIGRATIONS_DIR)/$(db) create $(name) sql
+	@test -n "$(name)" || (echo "usage: make create name=add_something && exit 1)
+	goose -dir $(MIGRATIONS_DIR)/postgres create $(name) sql
 
 prod:
 	./bin/server
